@@ -19,5 +19,5 @@ RUN swift build --configuration release
 FROM swift:5.7.1-focal
 
 WORKDIR /root/Pamphlet
-COPY --from=builder /root/Pamphlet/.build/release/PamphletTool-focal .
-COPY --from=builder /root/Pamphlet/.build/release/PamphletTool-focal .
+COPY --from=builder /root/Pamphlet/.build/release/PamphletTool .
+COPY --from=builder /root/Pamphlet/.build/release/PamphletTool .
