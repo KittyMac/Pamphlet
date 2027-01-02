@@ -28,7 +28,9 @@ public extension String {
 func binaryTool(context: PluginContext, named toolName: String) -> String {
     var osName = "focal"
     
-    #if os(Windows)
+    #if os(macOS)
+    osName = "macOS"
+    #elseif os(Windows)
     osName = "windows"
     #else
     if let osFile = try? String(contentsOfFile: "/etc/os-release") {
@@ -83,7 +85,7 @@ func pluginShared(context: PluginContext, target: Target) throws -> (PackagePlug
     let toolName = "PamphletTool"
     let binaryToolName = binaryTool(context: context, named: toolName)
     guard let tool = (try? context.tool(named: binaryToolName)) ?? (try? context.tool(named: toolName)) else {
-        fatalError("FlynnPlugin unable to load \(binaryToolName)")
+        fatalError("PamphletPlugin unable to load \(binaryToolName)")
     }
 
     var pluginWorkDirectory = context.pluginWorkDirectory.string

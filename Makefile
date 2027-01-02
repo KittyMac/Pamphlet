@@ -89,6 +89,13 @@ install: clean build
 	-rm /usr/local/bin/pamphlet
 	-cp .build/PamphletTool /usr/local/bin/pamphlet
 	
+	mkdir -p ./dist/PamphletTool-macOS-592.artifactbundle/PamphletTool-macos/bin/
+	
+	cp ./dist/PamphletTool ./dist/PamphletTool-macOS-592.artifactbundle/PamphletTool-macos/bin/PamphletTool
+	
+	rm -f ./dist/PamphletTool-macOS-592.zip
+	cd ./dist && zip -r ./PamphletTool-macOS-592.zip ./PamphletTool-macOS-592.artifactbundle
+	
 
 .PHONY: tools
 tools:
@@ -101,9 +108,9 @@ tools-simple: install
 	./dist/Pamphlet --prefix=Tools --release --disable-html --disable-js --disable-json ./Tools/Pamphlet ./Sources/PamphletFramework/Tools
 
 .PHONY: release
-release: install docker
+release: install
 # release: install docker focal-571 fedora38-573 focal-580 focal-592 jammy-580 jammy-592 noble-592
-	
+
 # focal-571:
 # 	@$(call DOCKER_BUILD_TOOL,focal-571)
 #

@@ -40,40 +40,46 @@ let pluginTarget: [PackageDescription.Target] = [
 ]
 #else
 
-var plugins = [
-    "PamphletTool-focal-571",
-    "PamphletTool-focal-580",
-    "PamphletTool-focal-592",
-    "PamphletTool-jammy-580",
-    "PamphletTool-jammy-592",
-    "PamphletTool-noble-592",
-    "PamphletTool-fedora38-573",
-]
+// var plugins = [
+//     "PamphletTool-focal-571",
+//     "PamphletTool-focal-580",
+//     "PamphletTool-focal-592",
+//     "PamphletTool-jammy-580",
+//     "PamphletTool-jammy-592",
+//     "PamphletTool-noble-592",
+//     "PamphletTool-fedora38-573",
+// ]
+//
+// #if os(Windows)
+// plugins += [
+//     "PamphletTool-windows-592",
+// ]
+// #endif
 
-#if os(Windows)
-plugins += [
-    "PamphletTool-windows-592",
+var plugins = [
+    "PamphletTool-macOS-592",
 ]
-#endif
 
 var productsTarget: [PackageDescription.Product] = [
     .library(name: "PamphletTool", targets: plugins),
 ]
 var pluginTarget: [PackageDescription.Target] = [
-    .binaryTarget(name: "PamphletTool-focal-571",
-                  path: "dist/PamphletTool-focal-571.zip"),
-    .binaryTarget(name: "PamphletTool-fedora38-573",
-                  path: "dist/PamphletTool-fedora38-573.zip"),
-    .binaryTarget(name: "PamphletTool-focal-580",
-                  path: "dist/PamphletTool-focal-580.zip"),
-    .binaryTarget(name: "PamphletTool-focal-592",
-                  path: "dist/PamphletTool-focal-592.zip"),
-    .binaryTarget(name: "PamphletTool-jammy-580",
-                  path: "dist/PamphletTool-jammy-580.zip"),
-    .binaryTarget(name: "PamphletTool-jammy-592",
-                  path: "dist/PamphletTool-jammy-592.zip"),
-    .binaryTarget(name: "PamphletTool-noble-592",
-                  path: "dist/PamphletTool-noble-592.zip"),
+    .binaryTarget(name: "PamphletTool-macOS-592",
+                  path: "dist/PamphletTool-macOS-592.zip"),
+//    .binaryTarget(name: "PamphletTool-focal-571",
+//                  path: "dist/PamphletTool-focal-571.zip"),
+//    .binaryTarget(name: "PamphletTool-fedora38-573",
+//                  path: "dist/PamphletTool-fedora38-573.zip"),
+//    .binaryTarget(name: "PamphletTool-focal-580",
+//                  path: "dist/PamphletTool-focal-580.zip"),
+//    .binaryTarget(name: "PamphletTool-focal-592",
+//                  path: "dist/PamphletTool-focal-592.zip"),
+//    .binaryTarget(name: "PamphletTool-jammy-580",
+//                  path: "dist/PamphletTool-jammy-580.zip"),
+//    .binaryTarget(name: "PamphletTool-jammy-592",
+//                  path: "dist/PamphletTool-jammy-592.zip"),
+//    .binaryTarget(name: "PamphletTool-noble-592",
+//                  path: "dist/PamphletTool-noble-592.zip"),
     .plugin(
         name: "PamphletPlugin",
         capability: .buildTool(),
@@ -91,12 +97,12 @@ var pluginTarget: [PackageDescription.Target] = [
     ),
 ]
 
-#if os(Windows)
-pluginTarget += [
-    .binaryTarget(name: "PamphletTool-windows-592",
-                  path: "dist/PamphletTool-windows-592.zip"),
-]
-#endif
+// #if os(Windows)
+// pluginTarget += [
+//     .binaryTarget(name: "PamphletTool-windows-592",
+//                   path: "dist/PamphletTool-windows-592.zip"),
+// ]
+// #endif
 
 #endif
 
